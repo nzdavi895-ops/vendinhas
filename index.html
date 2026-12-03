@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitrine Escolar - Apresentação</title>
+  <!-- Ícones Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Fonte Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Link para o seu arquivo CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-indigo">
+
+  <!-- ================= BARRA DE NAVEGAÇÃO ================= -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand" onclick="mudarAba('loja')">
+        <div class="brand-icon"><i data-lucide="shopping-bag"></i></div>
+        <div>
+          <h1 id="display-store-name">NovaVitrine</h1>
+          <span id="display-store-tag">Apresentação Escolar</span>
+        </div>
+      </div>
+
+      <!-- Abas Principais -->
+      <nav class="nav-tabs">
+        <button class="tab-btn active" data-tab="loja" onclick="mudarAba('loja')">
+          <i data-lucide="store"></i> A Loja
+        </button>
+        <button class="tab-btn" data-tab="carretel" onclick="mudarAba('carretel')">
+          <i data-lucide="gallery-horizontal"></i> Carretel & Preços
+        </button>
+        <button class="tab-btn" data-tab="sobre" onclick="mudarAba('sobre')">
+          <i data-lucide="users"></i> Sobre o Projeto
+        </button>
+      </nav>
+
+      <!-- Ações Rápidas -->
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="alternarTemaEscuro()" title="Modo Claro/Escuro">
+          <i data-lucide="moon" id="dark-icon"></i>
+        </button>
+        <button class="icon-btn" onclick="abrirFavoritos()" title="Favoritos">
+          <i data-lucide="heart"></i>
+          <span class="badge" id="fav-count">0</span>
+        </button>
+        <button class="btn-primary" id="btn-personalizar" onclick="togglePainelEditor()">
+          <i data-lucide="sliders-horizontal"></i> <span>Personalizar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ABA 1: A LOJA (PRINCIPAL) ================= -->
+  <main id="tab-loja" class="tab-section active">
+    <!-- Banner Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <span class="hero-pill" id="display-hero-badge">✨ Coleção Exclusiva 2026</span>
+          <h2 id="display-hero-title">Os melhores produtos selecionados em um só lugar.</h2>
+          <p id="display-hero-desc">Explore nossa vitrine digital, clique nas imagens para ver detalhes completos e acesse diretamente os links oficiais de compra.</p>
+          <div class="hero-buttons">
+            <button class="btn-primary btn-lg" onclick="mudarAba('carretel')">
+              Ver Carretel de Produtos <i data-lucide="arrow-right"></i>
+            </button>
+            <button class="btn-outline btn-lg" onclick="mudarAba('sobre')">
+              Conhecer o Projeto
+            </button>
+          </div>
+        </div>
+
+        <!-- Card de Destaque no Banner -->
+        <div class="hero-card" id="hero-featured-card">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="features container">
+      <div class="feature-box">
+        <i data-lucide="shield-check"></i>
+        <div>
+          <h4>Links Verificados</h4>
+          <p>Direcionamento para lojas confiáveis.</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i data-lucide="tag"></i>
+        <div>
+          <h4>Melhores Ofertas</h4>
+          <p>Curadoria com preços competitivos.</p>
+        </div>
+      </div>
+      <div class="feature-box">
+        <i data-lucide="sparkles"></i>
+        <div>
+          <h4>100% Personalizável</h4>
+          <p>Vitrine adaptável em tempo real.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine Rápida -->
+    <section class="container section-block">
+      <div class="section-header">
+        <div>
+          <h3>Destaques da Loja</h3>
+          <p>Clique em qualquer produto para ampliar a foto e ver a descrição completa.</p>
+        </div>
+        <button class="btn-link" onclick="mudarAba('carretel')">Ver todos no carretel →</button>
+      </div>
+      <div class="products-grid" id="loja-grid">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ABA 2: CARRETEL DE PRODUTOS ================= -->
+  <main id="tab-carretel" class="tab-section">
+    <section class="container section-block">
+      <div class="section-header">
+        <div>
+          <h3>Carretel Interativo de Produtos</h3>
+          <p>Deslize, clique na foto para expandir ou vá direto ao site de compra.</p>
+        </div>
+        <div class="carousel-controls">
+          <button class="btn-outline btn-sm" id="btn-autoplay" onclick="toggleAutoPlay()">
+            <i data-lucide="play"></i> Girar Sozinho
+          </button>
+          <button class="icon-btn" onclick="moverCarretel(-1)"><i data-lucide="chevron-left"></i></button>
+          <button class="icon-btn" onclick="moverCarretel(1)"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Carretel Horizontal -->
+      <div class="carousel-wrapper" id="carousel-track">
+        <!-- Cards do carretel preenchidos via JS -->
+      </div>
+
+      <!-- Barra de Busca, Ordenação e Filtros -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="search-input" placeholder="Buscar produto ou loja..." oninput="renderizarTudo()" />
+        </div>
+
+        <select id="sort-select" class="sort-select" onchange="renderizarTudo()">
+          <option value="padrao">Ordenar: Padrão</option>
+          <option value="menor-preco">Menor Preço</option>
+          <option value="maior-preco">Maior Preço</option>
+        </select>
+
+        <div class="category-pills" id="category-filters">
+          <!-- Filtros gerados via JS -->
+        </div>
+      </div>
+
+      <!-- Lista Completa Filtrada -->
+      <div class="products-grid" id="catalogo-grid">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= ABA 3: SOBRE O PROJETO ================= -->
+  <main id="tab-sobre" class="tab-section">
+    <section class="container section-block">
+      <div class="about-card">
+        <span class="hero-pill">Trabalho Escolar</span>
+        <h3 id="display-about-title">Sobre a Nossa Vitrine Digital</h3>
+        <p id="display-about-text">
+          Este site foi desenvolvido como projeto escolar para demonstrar conceitos de e-commerce, curadoria de produtos e design de interface interativa. Ao clicar nas imagens, o visitante visualiza a ficha técnica completa e pode acessar as lojas oficiais para finalizar a compra.
+        </p>
+
+        <!-- Estatísticas Rápidas do Projeto -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <strong id="stat-total-prods">0</strong>
+            <span>Produtos na Vitrine</span>
+          </div>
+          <div class="stat-card">
+            <strong id="stat-total-cats">0</strong>
+            <span>Categorias Ativas</span>
+          </div>
+          <div class="stat-card">
+            <strong id="stat-total-favs">0</strong>
+            <span>Itens Favoritados</span>
+          </div>
+        </div>
+
+        <div class="about-meta">
+          <div class="meta-item">
+            <strong>Integrantes / Autor:</strong>
+            <span id="display-team">Equipe de Apresentação</span>
+          </div>
+          <div class="meta-item">
+            <strong>Turma / Disciplina:</strong>
+            <span id="display-class">Ensino Médio • TDS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= PAINEL LATERAL DE PERSONALIZAÇÃO ================= -->
+  <aside class="editor-drawer" id="editor-drawer">
+    <div class="editor-header">
+      <h3><i data-lucide="palette"></i> Personalizar Site</h3>
+      <button class="icon-btn" onclick="togglePainelEditor()"><i data-lucide="x"></i></button>
+    </div>
+
+    <div class="editor-body">
+      <!-- Cor do Tema -->
+      <div class="form-group">
+        <label>Cor Principal do Site</label>
+        <div class="color-swatches">
+          <button class="swatch indigo" onclick="mudarCorTema('theme-indigo')" title="Índigo"></button>
+          <button class="swatch emerald" onclick="mudarCorTema('theme-emerald')" title="Esmeralda"></button>
+          <button class="swatch rose" onclick="mudarCorTema('theme-rose')" title="Rosa"></button>
+          <button class="swatch amber" onclick="mudarCorTema('theme-amber')" title="Laranja"></button>
+          <button class="swatch cyan" onclick="mudarCorTema('theme-cyan')" title="Ciano"></button>
+        </div>
+      </div>
+
+      <!-- Textos da Loja -->
+      <div class="form-group">
+        <label>Nome da Loja</label>
+        <input type="text" id="input-store-name" oninput="atualizarTextos()" />
+      </div>
+      <div class="form-group">
+        <label>Subtítulo / Slogan</label>
+        <input type="text" id="input-store-tag" oninput="atualizarTextos()" />
+      </div>
+      <div class="form-group">
+        <label>Título do Banner Principal</label>
+        <input type="text" id="input-hero-title" oninput="atualizarTextos()" />
+      </div>
+      <div class="form-group">
+        <label>Integrantes do Grupo</label>
+        <input type="text" id="input-team" oninput="atualizarTextos()" />
+      </div>
+
+      <hr />
+
+      <!-- Adicionar Novo Produto -->
+      <h4>+ Adicionar Produto ao Carretel</h4>
+      <form id="add-product-form" onsubmit="adicionarProduto(event)">
+        <div class="form-group">
+          <label>Nome do Produto</label>
+          <input type="text" id="prod-name" placeholder="Ex: Tênis Esportivo Pro" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preço (R$)</label>
+            <input type="text" id="prod-price" placeholder="Ex: 249,90" required />
+          </div>
+          <div class="form-group">
+            <label>Categoria</label>
+            <input type="text" id="prod-cat" placeholder="Ex: Moda" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome da Loja</label>
+            <input type="text" id="prod-store" placeholder="Ex: Amazon" required />
+          </div>
+          <div class="form-group">
+            <label>Etiqueta (Opcional)</label>
+            <input type="text" id="prod-badge" placeholder="Ex: Frete Grátis" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição Detalhada (Aparece ao clicar)</label>
+          <textarea id="prod-desc" rows="2" placeholder="Escreva os detalhes, diferenciais ou especificações do produto..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Link para Comprar (URL)</label>
+          <input type="url" id="prod-link" placeholder="https://..." required />
+        </div>
+        <div class="form-group">
+          <label>Link da Imagem (URL opcional)</label>
+          <input type="url" id="prod-img" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn-primary w-full">Adicionar Produto</button>
+      </form>
+
+      <hr />
+
+      <!-- Lista para Remover Produtos -->
+      <h4>Gerenciar Produtos Atuais</h4>
+      <div id="editor-product-list" class="editor-list"></div>
+
+      <button class="btn-outline w-full mt-2" onclick="resetarPadrao()">Restaurar Dados Originais</button>
+    </div>
+  </aside>
+
+  <!-- ================= MODAL DE DETALHES DO PRODUTO ================= -->
+  <div class="modal-backdrop" id="produto-modal" onclick="fecharDetalhes(event)">
+    <div class="modal-box product-detail-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span class="hero-pill" style="margin:0;" id="modal-prod-cat">Categoria</span>
+        <button class="icon-btn" onclick="fecharDetalhes()"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body-content" id="modal-prod-content">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DE FAVORITOS ================= -->
+  <div class="modal-backdrop" id="fav-modal" onclick="fecharFavoritos(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Meus Favoritos</h3>
+        <button class="icon-btn" onclick="fecharFavoritos()"><i data-lucide="x"></i></button>
+      </div>
+      <div id="fav-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Notificação Toast -->
+  <div id="toast-box" class="toast"></div>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>© 2026 <span id="footer-store-name">NovaVitrine</span> • Projeto Escolar</p>
+      <button class="btn-link" onclick="toggleModoApresentacao()" id="btn-presentation">
+        Ocultar botão de editar (Modo Apresentação)
+      </button>
+    </div>
+  </footer>
+
+  <!-- Link para o seu arquivo JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
